@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Hook pre-commit : garde-fous sur les fichiers stagés, lint ciblé, rappel checklist.
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+if [ "${SKIP_HOOKS:-0}" = "1" ]; then
+  echo "⚠ SKIP_HOOKS=1 : pre-commit ignoré." >&2
+  exit 0
+fi
+
+bash scripts/staged-guard.sh
+
+STAGED_CODE=()
+while IFS= read -r file; do
+  case "$file" in
+    *.ts | *.tsx | *.js | *.jsx | *.mjs | *.cjs) STAGED_CODE+=("$file") ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACM)
+
+if [ "${#STAGED_CODE[@]}" -gt 0 ]; then
+  bash scripts/check-quality.sh --fast "${STAGED_CODE[@]}"
+fi
+
+cat <<'EOF'
+
+Rappel checklist (AGENT.md §9) :
+  [ ] effets nettoyés : ctx.revert / st.kill / dispose / lenis.destroy / rAF / listeners
+  [ ] prefers-reduced-motion respecté (scroll, animations, canvas)
+  [ ] pas de any ni de console.log, aria-* et clavier OK, "use client" au bon niveau
+EOF

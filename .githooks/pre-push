@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Hook pre-push : typecheck, lint et tests avant tout envoi vers le remote.
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+if [ "${SKIP_HOOKS:-0}" = "1" ]; then
+  echo "⚠ SKIP_HOOKS=1 : pre-push ignoré." >&2
+  exit 0
+fi
+
+echo "▶ pre-push : vérifications qualité"
+bash scripts/check-quality.sh

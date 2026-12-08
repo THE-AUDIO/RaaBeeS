@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Hook commit-msg : impose le format Conventional Commits.
+set -euo pipefail
+
+if [ "${SKIP_HOOKS:-0}" = "1" ]; then
+  exit 0
+fi
+
+MSG_FILE="${1:-}"
+if [ -z "$MSG_FILE" ] || [ ! -f "$MSG_FILE" ]; then
+  echo "✗ commit-msg : fichier de message introuvable." >&2
+  exit 1
+fi
+
+first_line="$(grep -m1 -v '^[[:space:]]*$' "$MSG_FILE" || true)"
+
+case "$first_line" in
+  "Merge "* | "Revert "* | "fixup!"* | "squash!"* | "amend!"* | "Automatic merge"*) exit 0 ;;
+esac
+
+pattern='^(feat|fix|chore|docs|style|refactor|perf|test|build|ci|revert)(\([a-z0-9._-]+\))?: [^ ].{0,71}$'
+
+if ! printf '%s\n' "$first_line" | grep -qE "$pattern"; then
+  echo "✗ Message de commit invalide : « $first_line »" >&2
+  echo "  Format attendu : <type>(<scope>): <sujet>  (type = feat|fix|chore|docs|style|refactor|perf|test|build|ci|revert, sujet ≤ 72 caractères)" >&2
+  exit 1
+fi
