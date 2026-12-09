@@ -95,7 +95,7 @@ export default function RadialEngine() {
         aria-live="polite"
         className="mt-6 w-full max-w-xl rounded-2xl border border-line-dark bg-bg-surface-light p-5 text-center"
       >
-        <span className="font-mono text-xs uppercase tracking-wider text-accent-emerald">
+        <span className="font-mono text-xs uppercase tracking-wider text-accent-emerald-ink">
           {activeNode.num} — {activeNode.title}
         </span>
         <p className="mt-1 text-sm text-ink-dark md:text-base">{activeNode.detail}</p>

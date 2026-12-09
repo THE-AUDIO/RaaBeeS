@@ -1,34 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RaaBeeS — Cymbiotika × DOE Media
 
-## Getting Started
+Reproduction de l'étude de cas éditoriale **Cymbiotika × DOE Media** : page Next.js
+(App Router) avec preloader `0 → 100`, défilement fluide Lenis, nuages de particules
+Three.js et diagramme radial interactif.
 
-First, run the development server:
+La direction artistique et les spécifications détaillées sont dans
+[`documentation.md`](./documentation.md). Les règles d'ingénierie sont dans
+[`AGENT.md`](./AGENT.md).
+
+## Stack
+
+| Domaine | Choix |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19 |
+| Langage | TypeScript strict |
+| Styles | Tailwind CSS 4 + tokens CSS |
+| Animation | GSAP 3.12.5 + ScrollTrigger |
+| Scroll | Lenis 1.1.20 (synchro `gsap.ticker`) |
+| 3D | Three.js 0.169.0 |
+| Gestionnaire de paquets | pnpm |
+
+## Démarrage
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm dev          # serveur de développement
+pnpm build        # build de production
+pnpm start        # serveur de production
+pnpm lint         # ESLint
+pnpm typecheck    # tsc --noEmit
+pnpm test         # à brancher quand des tests existeront
 
-## Learn More
+bash scripts/check-quality.sh                       # typecheck + lint + test
+bash scripts/check-quality.sh --fast <fichiers…>    # vérification ciblée
+bash scripts/install-hooks.sh                       # hooks Git locaux
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/
+├── app/                    # layout, page, tokens globaux
+├── components/
+│   ├── canvas/             # scènes Three.js (ParticleMorph)
+│   ├── layout/             # Preloader
+│   ├── providers/          # SmoothScroll (Lenis + GSAP)
+│   ├── sections/           # sections éditoriales server-first
+│   └── ui/                 # Reveal, RadialEngine
+└── data/                   # contenus et métriques du case study
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Accessibilité & performance
 
-## Deploy on Vercel
+- `prefers-reduced-motion` respecté : Lenis, preloader, rotations CSS, particules.
+- Navigation clavier, `:focus-visible`, `aria-*` et contrastes vérifiés.
+- Boucles `requestAnimationFrame` coupées hors viewport (`IntersectionObserver`).
+- Nettoyage systématique des effets GSAP, Lenis et WebGL au démontage.
+- `next/font` auto-hébergé (Inter), pas de requête Google manuelle.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Assets
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Les visuels éditoriaux et la police **Neue Haas Display** ne sont pas fournis.
+Les emplacements utilisent des placeholders stylés et Inter comme repli. Pour activer
+Neue Haas : déposer les `.woff2` dans `public/fonts/` puis remplacer `Inter` par
+`next/font/local` dans `src/app/layout.tsx`.

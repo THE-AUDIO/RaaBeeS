@@ -26,7 +26,7 @@ export default function FoundersSection() {
         {FOUNDERS.map((founder, index) => (
           <Reveal key={founder.num} delay={index * 100} className="h-full">
             <figure className="flex h-full flex-col rounded-2xl border border-line-dark bg-bg-surface-light p-8">
-              <span className="font-mono text-xs text-accent-emerald">{founder.num}</span>
+              <span className="font-mono text-xs text-accent-emerald-ink">{founder.num}</span>
               <figcaption className="mt-2">
                 <h3 className="font-display text-2xl font-light">{founder.name}</h3>
                 <p className="text-xs uppercase tracking-wider text-ink-muted">{founder.role}</p>

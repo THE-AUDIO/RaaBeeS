@@ -30,7 +30,7 @@ export default function BrandSection() {
         {BRAND_PILLARS.map((pillar, index) => (
           <Reveal key={pillar.num} delay={index * 100} className="h-full">
             <article className="h-full rounded-2xl border border-line-dark bg-bg-surface-light p-8">
-              <span className="font-mono text-xs text-accent-emerald">{pillar.num}</span>
+              <span className="font-mono text-xs text-accent-emerald-ink">{pillar.num}</span>
               <h3 className="mt-3 text-xl font-medium">{pillar.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">{pillar.description}</p>
             </article>
