@@ -1,4 +1,5 @@
 import Reveal from "@/components/ui/Reveal";
+import ParticleMorph from "@/components/canvas/ParticleMorph";
 import { HERO_METRICS, SECTION_HEADINGS } from "@/data/caseStudyData";
 
 const heading = SECTION_HEADINGS.results;
@@ -27,15 +28,7 @@ export default function ResultsSection() {
           {HERO_METRICS.map((metric, index) => (
             <Reveal key={metric.value} delay={index * 100} className="h-full">
               <article className="h-full rounded-2xl border border-line-dark bg-bg-light p-6 text-center">
-                <div
-                  role="img"
-                  aria-label={`${metric.value} — ${metric.label}`}
-                  className="flex h-44 items-center justify-center md:h-56"
-                >
-                  <span className="font-display text-6xl font-light tracking-tight text-accent-emerald md:text-7xl">
-                    {metric.value}
-                  </span>
-                </div>
+                <ParticleMorph text={metric.value} label={metric.label} color="#2F8A63" />
                 <p className="mt-2 text-sm font-medium text-ink-dark">{metric.label}</p>
               </article>
             </Reveal>

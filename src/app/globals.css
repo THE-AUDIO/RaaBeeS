@@ -69,6 +69,7 @@ html.lenis body {
 @layer base {
   html {
     scroll-behavior: auto;
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -89,6 +90,18 @@ html.lenis body {
     background-color: var(--accent-lime);
     color: var(--ink-dark);
   }
+}
+
+/* Filet de sécurité : le preloader disparaît même si GSAP ne s'exécute pas. */
+@keyframes preloaderFallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+#preloader {
+  animation: preloaderFallback 0.01s linear 6s forwards;
 }
 
 /* Entrée au scroll pilotée par IntersectionObserver (components/ui/Reveal) */

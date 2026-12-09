@@ -1,3 +1,4 @@
+import Preloader from "@/components/layout/Preloader";
 import Navbar from "@/components/sections/Navbar";
 import Hero from "@/components/sections/Hero";
 import BrandSection from "@/components/sections/BrandSection";
@@ -10,6 +11,7 @@ import SiteFooter from "@/components/sections/SiteFooter";
 export default function Home() {
   return (
     <div id="top" className="min-h-screen bg-bg-light text-ink-dark">
+      <Preloader />
       <Navbar />
       <main>
         <Hero />
