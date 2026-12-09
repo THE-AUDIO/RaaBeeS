@@ -118,6 +118,79 @@ export const FOUNDERS = [
   },
 ] as const satisfies readonly Founder[];
 
+export interface SectionHeading {
+  num: string;
+  eyebrow: string;
+  title: string;
+  meta?: string;
+}
+
+export interface FooterLink {
+  label: string;
+  href: string;
+}
+
+export const SITE = {
+  name: "DOE Media",
+  brand: "Cymbiotika",
+  ctaLabel: "Work with DOE",
+  ctaHref: "#footer",
+} as const;
+
+export const HERO_COPY = {
+  eyebrow: "Case Study",
+  title: "Where others failed, DOE delivered.",
+  description:
+    "How DOE Media engineered a full-funnel growth system for Cymbiotika — scaling TikTok Shop, paid acquisition, and high-LTV subscriptions.",
+  ctaLabel: "See the results",
+  ctaHref: "#results",
+  visualLabel: "Cymbiotika editorial visual (placeholder)",
+} as const;
+
+export const SECTION_HEADINGS = {
+  brand: {
+    num: "01",
+    eyebrow: "THE BRAND",
+    meta: "CYMBIOTIKA, SAN DIEGO",
+    title:
+      "Cymbiotika was built on a simple but radical idea: people deserve supplements they can actually trust.",
+  },
+  challenge: {
+    num: "02",
+    eyebrow: "THE CHALLENGE",
+    title: "Every attempt stalled.",
+  },
+  solution: {
+    num: "03",
+    eyebrow: "THE SOLUTION",
+    title: "the growth engine.",
+  },
+  results: {
+    num: "04",
+    eyebrow: "RESULTS",
+    title: "Not just more customers. Better ones.",
+  },
+  founders: {
+    num: "05",
+    eyebrow: "THE FOUNDERS",
+    title: "A world-class, industry-leading team.",
+  },
+  next: {
+    num: "06",
+    eyebrow: "WHAT'S NEXT",
+    title: "A subscription flywheel that keeps on turning.",
+  },
+} as const satisfies Record<string, SectionHeading>;
+
+export const FOOTER_COPY = {
+  copyright: "Copyright 2026, DOE Media.",
+  links: [
+    { label: "Privacy Policy", href: "#brand" },
+    { label: "Terms", href: "#brand" },
+    { label: "Accessibility", href: "#brand" },
+  ],
+} as const satisfies { copyright: string; links: readonly FooterLink[] };
+
 export type NavItemId = (typeof NAV_ITEMS)[number]["id"];
 export type HeroMetricValue = (typeof HERO_METRICS)[number]["value"];
 export type GrowthEngineNodeTitle = (typeof GROWTH_ENGINE_NODES)[number]["title"];

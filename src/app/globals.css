@@ -44,8 +44,8 @@
   --color-accent-blue: var(--accent-blue);
   --color-accent-tiktok: var(--accent-tiktok);
 
-  --color-border-dark: var(--border-dark);
-  --color-border-light: var(--border-light);
+  --color-line-dark: var(--border-dark);
+  --color-line-light: var(--border-light);
 
   /* Neue Haas Display si les .woff2 sont fournis, sinon repli sur Inter. */
   --font-display: var(--font-neue-haas, var(--font-inter)), sans-serif;
