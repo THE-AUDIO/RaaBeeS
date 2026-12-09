@@ -1,4 +1,5 @@
 import Reveal from "@/components/ui/Reveal";
+import FlywheelRing from "@/components/canvas/FlywheelRing";
 import { FOOTER_COPY, SECTION_HEADINGS } from "@/data/caseStudyData";
 
 const heading = SECTION_HEADINGS.next;
@@ -13,8 +14,9 @@ export default function SiteFooter() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border border-dashed border-line-light animate-ring-60s"
       />
+      <FlywheelRing className="pointer-events-none absolute -right-24 -top-24 hidden h-[420px] w-[420px] opacity-80 md:block" />
 
-      <div id="next" className="mx-auto max-w-7xl px-6">
+      <div id="next" className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="border-b border-line-light pb-16">
           <span className="font-mono text-xs uppercase tracking-widest text-accent-lime">
             {heading.num} | {heading.eyebrow}

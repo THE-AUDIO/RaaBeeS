@@ -35,7 +35,7 @@ pnpm build        # build de production
 pnpm start        # serveur de production
 pnpm lint         # ESLint
 pnpm typecheck    # tsc --noEmit
-pnpm test         # à brancher quand des tests existeront
+pnpm test         # tests unitaires Vitest
 
 bash scripts/check-quality.sh                       # typecheck + lint + test
 bash scripts/check-quality.sh --fast <fichiers…>    # vérification ciblée
@@ -48,11 +48,11 @@ bash scripts/install-hooks.sh                       # hooks Git locaux
 src/
 ├── app/                    # layout, page, tokens globaux
 ├── components/
-│   ├── canvas/             # scènes Three.js (ParticleMorph)
+│   ├── canvas/             # scènes Three.js (ParticleMorph, FlywheelRing)
 │   ├── layout/             # Preloader
 │   ├── providers/          # SmoothScroll (Lenis + GSAP)
 │   ├── sections/           # sections éditoriales server-first
-│   └── ui/                 # Reveal, RadialEngine
+│   └── ui/                 # Reveal, RadialEngine, MarqueeTicker
 └── data/                   # contenus et métriques du case study
 ```
 

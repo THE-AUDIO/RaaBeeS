@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { computeTextScale } from "@/lib/particles";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,7 +53,7 @@ function sampleTextCoordinates(text: string, count: number): Float32Array {
     maxY = Math.max(maxY, Math.abs(y));
   }
 
-  const scale = Math.min(maxX > 0 ? 2.4 / maxX : 0, maxY > 0 ? 1.5 / maxY : 0);
+  const scale = computeTextScale(maxX, maxY);
 
   for (let i = 0; i < count; i += 1) {
     const pixel = pixels[i % pixels.length] ?? [0, 0];

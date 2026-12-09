@@ -147,6 +147,15 @@ html.lenis body {
   }
 }
 
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .animate-star-24s {
   animation: spinSlow24 24s linear infinite;
 }
@@ -159,12 +168,26 @@ html.lenis body {
   animation: blinkStep 1.6s steps(1) infinite;
 }
 
+.animate-marquee {
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee:hover .animate-marquee,
+.marquee:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
 /* Accessibilité : désactivation des animations continues */
 @media (prefers-reduced-motion: reduce) {
   .animate-star-24s,
   .animate-ring-60s,
-  .animate-status-blink {
+  .animate-status-blink,
+  .animate-marquee {
     animation: none !important;
+  }
+
+  .animate-marquee {
+    transform: none;
   }
 
   .reveal {

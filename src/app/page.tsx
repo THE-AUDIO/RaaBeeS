@@ -1,5 +1,6 @@
 import Preloader from "@/components/layout/Preloader";
 import Navbar from "@/components/sections/Navbar";
+import MarqueeTicker from "@/components/ui/MarqueeTicker";
 import Hero from "@/components/sections/Hero";
 import BrandSection from "@/components/sections/BrandSection";
 import ChallengeSection from "@/components/sections/ChallengeSection";
@@ -15,6 +16,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <MarqueeTicker />
         <BrandSection />
         <ChallengeSection />
         <SolutionSection />
