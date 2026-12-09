@@ -91,6 +91,18 @@ html.lenis body {
   }
 }
 
+/* Entrée au scroll pilotée par IntersectionObserver (components/ui/Reveal) */
+.reveal {
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out;
+}
+
+.reveal[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
 /* Animations CSS natives relevées dans le DOM original */
 @keyframes spinSlow24 {
   from {
@@ -138,5 +150,9 @@ html.lenis body {
   .animate-ring-60s,
   .animate-status-blink {
     animation: none !important;
+  }
+
+  .reveal {
+    transition: none !important;
   }
 }
