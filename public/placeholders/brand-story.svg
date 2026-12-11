@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Visuel de remplacement pour notre histoire</title>
+  <rect width="1200" height="800" fill="#ded8cc"/>
+  <circle cx="250" cy="180" r="170" fill="#bfc9ba"/>
+  <circle cx="950" cy="610" r="290" fill="#c7b3a2"/>
+  <path d="M390 630c120-290 280-390 470-360" fill="none" stroke="#f7f5ef" stroke-width="90"/>
+  <text x="600" y="420" fill="#292d29" font-family="Georgia, serif" font-size="72" text-anchor="middle">RaaBeeS</text>
+</svg>

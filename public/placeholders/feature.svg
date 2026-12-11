@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1400" role="img" aria-labelledby="title">
+  <title id="title">Visuel de remplacement pour le savoir-faire</title>
+  <rect width="1200" height="1400" fill="#c9c8b9"/>
+  <rect x="160" y="160" width="880" height="1080" fill="#ece7dc"/>
+  <circle cx="600" cy="620" r="280" fill="#aab9a5"/>
+  <path d="M390 870h420v190H390Z" fill="#c9a98f"/>
+  <text x="600" y="680" fill="#303430" font-family="Georgia, serif" font-size="84" text-anchor="middle">RaaBeeS</text>
+</svg>

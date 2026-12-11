@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title">
+  <title id="title">Produit fictif RaaBeeS 8</title>
+  <rect width="800" height="1000" fill="#dacac4"/>
+  <rect x="245" y="290" width="310" height="490" rx="42" fill="#f3eee6"/>
+  <rect x="315" y="205" width="170" height="115" rx="22" fill="#46423f"/>
+  <text x="400" y="550" fill="#46423f" font-family="Georgia, serif" font-size="46" text-anchor="middle">RaaBeeS</text>
+</svg>

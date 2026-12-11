@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Visuel de remplacement pour la collection visage</title>
+  <rect width="1600" height="900" fill="#cdd6c7"/>
+  <rect x="420" y="190" width="250" height="510" rx="24" fill="#f3eee4"/>
+  <rect x="900" y="290" width="220" height="410" rx="24" fill="#d9c8b6"/>
+  <rect x="475" y="130" width="140" height="94" rx="14" fill="#343834"/>
+  <rect x="945" y="230" width="130" height="94" rx="14" fill="#343834"/>
+  <text x="545" y="470" fill="#343834" font-family="Georgia, serif" font-size="44" text-anchor="middle">RaaBeeS</text>
+</svg>

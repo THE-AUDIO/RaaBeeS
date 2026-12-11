@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Inter_Tight } from "next/font/google";
@@ -22,6 +22,12 @@ const DURATION = 4; // durée du chargement en secondes
 export default function LoadingPage() {
   const loaderRef = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setDone(true), 5_400);
+
+    return () => window.clearTimeout(timeout);
+  }, []);
 
   useGSAP(
     () => {
@@ -84,53 +90,50 @@ export default function LoadingPage() {
     { scope: loaderRef }
   );
 
+  if (done) {
+    return null;
+  }
+
   return (
     <main className={`${font.className} min-h-svh bg-white text-[#141615]`}>
-      {!done && (
-        <div ref={loaderRef} className="fixed inset-0 z-50 overflow-hidden bg-white">
-          <header className="absolute top-0 right-4 left-4 z-10 grid grid-cols-[1fr_auto_1fr] border-b border-neutral-200 pt-[30px] pb-6 text-[10px] font-bold tracking-[0.12em] uppercase md:right-[4.1vw] md:left-[3.33vw] md:text-[13px]">
-            <span>Nova Media</span>
-            <span>( Case Study )</span>
-            <span className="text-right">Solaris</span>
+      <div ref={loaderRef} className="fixed inset-0 z-50 overflow-hidden bg-white">
+        <header className="absolute top-0 right-4 left-4 z-10 grid grid-cols-[1fr_auto_1fr] border-b border-neutral-200 pt-[30px] pb-6 text-[10px] font-bold tracking-[0.12em] uppercase md:right-[4.1vw] md:left-[3.33vw] md:text-[13px]">
+          <span>Naturel</span>
+          <span>(Inspirer pour vous)</span>
+          <span className="text-right">Efficace</span>
+          <div
+            data-line
+            className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-[#141615]"
+          />
+        </header>
+
+        <h1 className="absolute uppercase top-[14%] left-4 z-[2] text-[11vw] leading-none font-bold whitespace-nowrap md:top-[49%] md:left-[3.33vw] md:-translate-y-1/2 md:text-[5.8vw]">
+        RAABEES
+        </h1>
+
+        <div className="absolute top-[28%] left-1/2 aspect-[42/55] w-[64vw] -translate-x-1/2 md:top-1/4 md:w-[min(22vw,46vh)]">
+          {CARDS.map((card, i) => (
             <div
-              data-line
-              className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-[#141615]"
+              key={i}
+              data-card
+              className="invisible absolute inset-0 rounded-[14px] will-change-transform"
+              style={{
+                background: card.image
+                  ? `url(${card.image}) center / cover`
+                  : card.background,
+              }}
             />
-          </header>
-
-          <h1 className="absolute uppercase top-[14%] left-4 z-[2] text-[11vw] leading-none font-bold whitespace-nowrap md:top-[49%] md:left-[3.33vw] md:-translate-y-1/2 md:text-[5.8vw]">
-            <span className="pr-2">01 </span><span>Minute</span>
-          </h1>
-
-          <div className="absolute top-[28%] left-1/2 aspect-[42/55] w-[64vw] -translate-x-1/2 md:top-1/4 md:w-[min(22vw,46vh)]">
-            {CARDS.map((card, i) => (
-              <div
-                key={i}
-                data-card
-                className="invisible absolute inset-0 rounded-[14px] will-change-transform"
-                style={{
-                  background: card.image
-                    ? `url(${card.image}) center / cover`
-                    : card.background,
-                }}
-              />
-            ))}
-          </div>
-
-          <h2 className="absolute uppercase right-4 bottom-[14%] z-[2] text-[11vw] leading-none font-bold tracking-[-0.05em] md:top-[49%] md:right-[4.1vw] md:bottom-auto md:-translate-y-1/2 md:text-[5.8vw]">
-            Beautés
-          </h2>
-
-          <span data-counter className="absolute right-4 bottom-[2vh] text-[18vw] leading-none font-light tracking-[-0.05em] tabular-nums md:right-[3.8vw] md:text-[7.8vw]">
-            0
-          </span>
+          ))}
         </div>
-      )}
 
-      {/* Le contenu de ton site, visible après le chargement */}
-      <section className="grid min-h-svh place-items-center p-6 text-2xl">
-        <p>Bienvenue sur une minute beautés.</p>
-      </section>
+        <h2 className="absolute uppercase right-4 bottom-[14%] z-[2] text-[11vw] leading-none font-bold tracking-[-0.05em] md:top-[49%] md:right-[4.1vw] md:bottom-auto md:-translate-y-1/2 md:text-[5.8vw]">
+          Beautés
+        </h2>
+
+        <span data-counter className="absolute right-4 bottom-[2vh] text-[18vw] leading-none font-light tracking-[-0.05em] tabular-nums md:right-[3.8vw] md:text-[7.8vw]">
+          0
+        </span>
+      </div>
     </main>
   );
 }
